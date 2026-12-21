@@ -1,0 +1,4 @@
+# Cloudflare Pages apex untethered.pw static routing notes:
+# - Intentionally NO `/* /index.html 200` SPA catch-all and NO `/api/*` proxy.
+# - Known SPA routes (`/docs`, `/privacy`, `/terms`, `/aup`) are served cleanly via `worker.mjs`.
+# - `/api/*`, `/openapi.json`, `/redoc`, `/token`, `/gradio_api/*`, and unknown paths return HTTP 404.

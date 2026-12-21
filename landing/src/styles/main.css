@@ -1,0 +1,624 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ut-bg-obsidian);
+    color: var(--ut-text-primary);
+    font-family: var(--ut-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--ut-bg-obsidian);
+    color: var(--ut-text-primary);
+  }
+}
+
+/* ==========================================================================
+   Living Obsidian Canvas: Masked 48px Architectural Grid + Ambient Aura
+   ========================================================================== */
+@keyframes ut-aura-drift {
+  0%,
+  100% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.ut-arch-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: transparent;
+}
+
+.ut-arch-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(229, 237, 245, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 237, 245, 0.065) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 35%, transparent 100%);
+}
+
+.ut-arch-grid::after {
+  content: '';
+  position: absolute;
+  inset: -18% -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 22% 18%, rgba(6, 182, 212, 0.095), transparent 62%),
+    radial-gradient(540px circle at 82% 72%, rgba(139, 92, 246, 0.065), transparent 64%);
+  animation: ut-aura-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ut-arch-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Alternate Canvas Sections: Translucent Obsidian + 24px Micro-Dot Matrix */
+.ut-dot-canvas {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: rgba(14, 19, 27, 0.74);
+}
+
+.ut-dot-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(229, 237, 245, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 42%, transparent 100%);
+}
+
+.ut-dot-canvas > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   AmbientBackdrop: Grid-Snapped Telemetry Beams + Parallax Motes & Crosshairs
+   ========================================================================== */
+@keyframes ut-beam-sweep-x {
+  0% {
+    transform: translate3d(-160px, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(115vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ut-beam-sweep-y {
+  0% {
+    transform: translate3d(0, -160px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ut-mote-breathe {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes ut-parallax-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -140px, 0);
+  }
+}
+
+.ut-beam {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.ut-beam-h {
+  left: 0;
+  height: 1px;
+  width: 150px;
+  animation: ut-beam-sweep-x 11s linear infinite;
+}
+
+.ut-beam-h-1 {
+  top: 192px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.7), transparent);
+  animation-duration: 10.5s;
+  animation-delay: -2s;
+}
+
+.ut-beam-h-2 {
+  top: 432px;
+  width: 190px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.62), transparent);
+  animation-duration: 14s;
+  animation-delay: -6.5s;
+}
+
+.ut-beam-h-3 {
+  top: 672px;
+  width: 130px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.55), transparent);
+  animation-duration: 16.5s;
+  animation-delay: -11s;
+}
+
+.ut-beam-v {
+  top: 0;
+  width: 1px;
+  height: 140px;
+  animation: ut-beam-sweep-y 13s linear infinite;
+}
+
+.ut-beam-v-1 {
+  left: 144px;
+  background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.58), transparent);
+  animation-duration: 12.5s;
+  animation-delay: -3.5s;
+}
+
+.ut-beam-v-2 {
+  right: 192px;
+  height: 165px;
+  background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.52), transparent);
+  animation-duration: 15.5s;
+  animation-delay: -9s;
+}
+
+.ut-parallax-layer {
+  position: absolute;
+  inset: 0 0 -160px 0;
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ut-parallax-layer {
+    animation: ut-parallax-drift linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+.ut-mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  animation: ut-mote-breathe 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ut-mote-plan {
+  background-color: var(--ut-phase-plan);
+  box-shadow: 0 0 12px 2px rgba(6, 182, 212, 0.45);
+}
+
+.ut-mote-auth {
+  background-color: var(--ut-phase-auth);
+  box-shadow: 0 0 12px 2px rgba(139, 92, 246, 0.42);
+}
+
+.ut-mote-verified {
+  background-color: var(--ut-phase-verified);
+  box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.42);
+}
+
+.ut-mote-1 {
+  top: 14%;
+  left: 9%;
+  animation-delay: 0s;
+}
+
+.ut-mote-2 {
+  top: 26%;
+  right: 11%;
+  animation-delay: -1.6s;
+}
+
+.ut-mote-3 {
+  top: 48%;
+  left: 6%;
+  animation-delay: -3.1s;
+}
+
+.ut-mote-4 {
+  top: 63%;
+  right: 8%;
+  animation-delay: -0.9s;
+}
+
+.ut-mote-5 {
+  top: 81%;
+  left: 14%;
+  animation-delay: -2.4s;
+}
+
+.ut-mote-6 {
+  top: 91%;
+  right: 16%;
+  animation-delay: -4.2s;
+}
+
+.ut-crosshair {
+  position: absolute;
+  font-family: var(--ut-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(152, 166, 188, 0.22);
+}
+
+.ut-crosshair-1 {
+  top: 19%;
+  right: 18%;
+}
+
+.ut-crosshair-2 {
+  top: 38%;
+  left: 11%;
+}
+
+.ut-crosshair-3 {
+  top: 56%;
+  right: 13%;
+}
+
+.ut-crosshair-4 {
+  top: 74%;
+  left: 8%;
+}
+
+.ut-crosshair-5 {
+  top: 88%;
+  right: 22%;
+}
+
+.ut-mono {
+  font-family: var(--ut-font-mono);
+}
+
+/* ==========================================================================
+   Top Scroll Progress Hairline (Header)
+   ========================================================================== */
+@keyframes ut-scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ut-scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ut-phase-plan), var(--ut-phase-auth));
+  opacity: 0.85;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ut-scroll-progress {
+    animation: ut-scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* ==========================================================================
+   Option A — Bidirectional Scroll-Driven Card Choreography
+   Primary: Native CSS `animation-timeline: view()` on compositor thread
+   Fallback: Bidirectional `IntersectionObserver` classes (`.ut-motion-fallback`)
+   ========================================================================== */
+@keyframes ut-card-scroll-flow {
+  0% {
+    opacity: 0.14;
+    transform: translate3d(0, 28px, 0) scale(0.968);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0.42;
+    transform: translate3d(0, -14px, 0) scale(0.986);
+  }
+}
+
+@keyframes ut-hero-frame-scroll {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0) scale(0.985);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  [data-ut-motion='card'] {
+    animation: ut-card-scroll-flow linear both;
+    animation-timeline: view();
+    animation-range: entry -2% exit 100%;
+    will-change: transform, opacity;
+  }
+
+  [data-ut-motion='card'].ut-stagger-1 {
+    animation-range: entry 0% exit 100%;
+  }
+
+  [data-ut-motion='card'].ut-stagger-2 {
+    animation-range: entry 3% exit 100%;
+  }
+
+  [data-ut-motion='card'].ut-stagger-3 {
+    animation-range: entry 6% exit 100%;
+  }
+
+  [data-ut-motion='card'].ut-stagger-4 {
+    animation-range: entry 9% exit 100%;
+  }
+
+  [data-ut-motion='card'].ut-stagger-5 {
+    animation-range: entry 11% exit 100%;
+  }
+
+  [data-ut-motion='card'].ut-stagger-6 {
+    animation-range: entry 13% exit 100%;
+  }
+
+  [data-ut-motion='hero-frame'] {
+    animation: ut-hero-frame-scroll linear both;
+    animation-timeline: view();
+    animation-range: exit -15% exit 90%;
+    will-change: transform;
+  }
+}
+
+/* Fallback Bidirectional IntersectionObserver transitions */
+.ut-motion-fallback {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.975);
+  transition:
+    opacity 460ms var(--ut-ease),
+    transform 460ms var(--ut-ease);
+}
+
+.ut-motion-fallback.ut-motion-from-bottom {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.975);
+}
+
+.ut-motion-fallback.ut-motion-from-top {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.98);
+}
+
+.ut-motion-fallback.ut-motion-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ut-motion-fallback.ut-stagger-1 {
+  transition-delay: 0ms;
+}
+
+.ut-motion-fallback.ut-stagger-2 {
+  transition-delay: 55ms;
+}
+
+.ut-motion-fallback.ut-stagger-3 {
+  transition-delay: 110ms;
+}
+
+.ut-motion-fallback.ut-stagger-4 {
+  transition-delay: 165ms;
+}
+
+.ut-motion-fallback.ut-stagger-5 {
+  transition-delay: 220ms;
+}
+
+.ut-motion-fallback.ut-stagger-6 {
+  transition-delay: 260ms;
+}
+
+/* ==========================================================================
+   Pointer-Tracked Bento Card Spotlight & Surface Polish
+   ========================================================================== */
+.ut-bento-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--ut-dur-med) var(--ut-ease),
+    box-shadow var(--ut-dur-med) var(--ut-ease),
+    background-color var(--ut-dur-med) var(--ut-ease);
+}
+
+.ut-bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ut-dur-med) var(--ut-ease);
+  background: radial-gradient(
+    360px circle at var(--ut-mx, 50%) var(--ut-my, 50%),
+    rgba(6, 182, 212, 0.115),
+    rgba(139, 92, 246, 0.04) 42%,
+    transparent 70%
+  );
+}
+
+.ut-bento-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ut-bento-card:hover {
+    border-color: rgba(6, 182, 212, 0.42);
+    box-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  .ut-bento-card.ut-spotlight-active::before {
+    opacity: 1;
+  }
+}
+
+/* Legacy progressive-enhancement scroll reveal (retained for compatibility) */
+.ut-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms var(--ut-ease),
+    transform 420ms var(--ut-ease);
+}
+
+.ut-reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Vue <Transition name="ut-pane"> for crisp Hero IDE/Chat surface switching */
+.ut-pane-enter-active,
+.ut-pane-leave-active {
+  transition:
+    opacity 200ms var(--ut-ease),
+    transform 200ms var(--ut-ease);
+}
+
+.ut-pane-enter-from {
+  opacity: 0;
+  transform: translateY(6px) scale(0.992);
+}
+
+.ut-pane-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.996);
+}
+
+/* Vue <Transition name="ut-drawer"> for smooth mobile nav drawer */
+.ut-drawer-enter-active,
+.ut-drawer-leave-active {
+  transition:
+    opacity 180ms var(--ut-ease),
+    transform 180ms var(--ut-ease);
+}
+
+.ut-drawer-enter-from,
+.ut-drawer-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes ut-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.ut-live-dot {
+  animation: ut-pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Guardrail (Zero Hidden Content)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ut-arch-grid::after,
+  .ut-ambient-backdrop,
+  .ut-beam,
+  .ut-mote,
+  .ut-parallax-layer,
+  .ut-scroll-progress,
+  [data-ut-motion],
+  .ut-motion-fallback,
+  .ut-motion-fallback.ut-motion-from-bottom,
+  .ut-motion-fallback.ut-motion-from-top,
+  .ut-motion-fallback.ut-motion-in,
+  .ut-bento-card,
+  .ut-bento-card::before,
+  .ut-reveal,
+  .ut-reveal-pending,
+  .ut-pane-enter-active,
+  .ut-pane-leave-active,
+  .ut-drawer-enter-active,
+  .ut-drawer-leave-active,
+  .ut-live-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    animation-timeline: auto !important;
+  }
+
+  .ut-bento-card::before,
+  .ut-ambient-backdrop {
+    opacity: 0 !important;
+  }
+}

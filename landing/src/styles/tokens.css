@@ -1,0 +1,40 @@
+/* Untethered Landing — Cohesive Obsidian Workstation Design Tokens
+ * Unified obsidian/graphite surfaces + backend-authoritative execution-phase accents
+ * synchronized directly with Untethered IDE (app.untethered.pw).
+ */
+
+:root {
+  /* Obsidian & Graphite Surfaces */
+  --ut-bg-obsidian: #0b0e14;
+  --ut-bg-canvas: #0e131b;
+  --ut-bg-elevated: #121823;
+  --ut-bg-surface: #171f2d;
+  --ut-bg-hover: #1e293b;
+
+  /* Fine Structural Hairlines */
+  --ut-border-subtle: #1f2a3a;
+  --ut-border-default: #2b384c;
+  --ut-border-strong: #3d4f69;
+
+  /* Dark Surface Typography */
+  --ut-text-primary: #eef2f7;
+  --ut-text-secondary: #98a6bc;
+  --ut-text-muted: #64748b;
+
+  /* Semantic Execution-Phase Accents (Synchronized with Untethered IDE tokens.css) */
+  --ut-phase-plan: #06b6d4;
+  --ut-phase-review: #f59e0b;
+  --ut-phase-auth: #8b5cf6;
+  --ut-phase-verified: #10b981;
+  --ut-phase-failure: #ef4444;
+  --ut-phase-unknown: #64748b;
+
+  /* Typography Families (Self-hosted variable .woff2 bundles under font-src 'self') */
+  --ut-font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ut-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Motion Timing */
+  --ut-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ut-dur-fast: 150ms;
+  --ut-dur-med: 280ms;
+}

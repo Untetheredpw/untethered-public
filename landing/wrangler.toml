@@ -1,0 +1,15 @@
+# Dedicated Cloudflare Worker for the Untethered landing page (untethered.pw & www.untethered.pw).
+
+name = "untethered-landing-edge"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "untethered.pw/*", zone_name = "untethered.pw" },
+  { pattern = "www.untethered.pw/*", zone_name = "untethered.pw" }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
