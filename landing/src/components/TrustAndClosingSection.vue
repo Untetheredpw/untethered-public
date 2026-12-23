@@ -123,48 +123,53 @@ function handleSpaNav(event: MouseEvent, path: string): void {
 
       <!-- Footer -->
       <footer
-        class="ut-mono mt-14 flex flex-col justify-between gap-4 border-t border-[var(--ut-border-subtle)] pt-8 text-xs text-[var(--ut-text-muted)] sm:flex-row sm:flex-wrap sm:items-center"
+        class="ut-mono mt-14 flex flex-col gap-4 border-t border-[var(--ut-border-subtle)] pt-8 text-xs text-[var(--ut-text-muted)]"
       >
-        <div class="inline-flex items-center gap-2.5">
-          <BrandMark :size="18" />
-          <span>UNTETHERED · HOSTED BETA · UNTETHERED.PW</span>
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <div class="inline-flex items-center gap-2.5">
+            <BrandMark :size="18" />
+            <span>UNTETHERED · HOSTED BETA · UNTETHERED.PW</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="#experience" class="hover:text-[var(--ut-text-primary)]">Experience</a>
+            <a href="#pillars" class="hover:text-[var(--ut-text-primary)]">Why Untethered</a>
+            <a href="#story" class="hover:text-[var(--ut-text-primary)]">Our Story</a>
+            <a
+              href="/docs"
+              class="text-[var(--ut-phase-plan)] hover:text-[var(--ut-text-primary)]"
+              @click="handleSpaNav($event, '/docs')"
+            >
+              Docs
+            </a>
+            <a
+              href="/privacy"
+              class="hover:text-[var(--ut-text-primary)]"
+              @click="handleSpaNav($event, '/privacy')"
+            >
+              Privacy
+            </a>
+            <a
+              href="/terms"
+              class="hover:text-[var(--ut-text-primary)]"
+              @click="handleSpaNav($event, '/terms')"
+            >
+              Terms
+            </a>
+            <a
+              href="/aup"
+              class="hover:text-[var(--ut-text-primary)]"
+              @click="handleSpaNav($event, '/aup')"
+            >
+              Acceptable Use
+            </a>
+            <a :href="APP_URL" class="text-[var(--ut-phase-plan)] hover:underline">
+              app.untethered.pw
+            </a>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href="#experience" class="hover:text-[var(--ut-text-primary)]">Experience</a>
-          <a href="#pillars" class="hover:text-[var(--ut-text-primary)]">Why Untethered</a>
-          <a href="#story" class="hover:text-[var(--ut-text-primary)]">Our Story</a>
-          <a
-            href="/docs"
-            class="text-[var(--ut-phase-plan)] hover:text-[var(--ut-text-primary)]"
-            @click="handleSpaNav($event, '/docs')"
-          >
-            Docs
-          </a>
-          <a
-            href="/privacy"
-            class="hover:text-[var(--ut-text-primary)]"
-            @click="handleSpaNav($event, '/privacy')"
-          >
-            Privacy
-          </a>
-          <a
-            href="/terms"
-            class="hover:text-[var(--ut-text-primary)]"
-            @click="handleSpaNav($event, '/terms')"
-          >
-            Terms
-          </a>
-          <a
-            href="/aup"
-            class="hover:text-[var(--ut-text-primary)]"
-            @click="handleSpaNav($event, '/aup')"
-          >
-            Acceptable Use
-          </a>
-          <a :href="APP_URL" class="text-[var(--ut-phase-plan)] hover:underline">
-            app.untethered.pw
-          </a>
-        </div>
+        <p class="text-[11px] opacity-80">
+          © 2026 Cuebitdigital LLC. UNTethered AI is a product of Cuebitdigital LLC. All rights reserved.
+        </p>
       </footer>
     </div>
   </section>
